@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Tenant Dashboard</title>
+    <!-- Outfit Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="app-container">
+      <!-- Notification Toast -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- Auth Container -->
+      <main id="auth-view" class="view glass-panel active">
+        <div class="auth-header">
+          <h1 id="auth-title">Welcome Back</h1>
+          <p id="auth-subtitle">Enter your details to access your tenant</p>
+        </div>
+
+        <form id="auth-form" class="auth-form">
+          <div class="input-group">
+            <label for="tenantId">Organization / Tenant ID</label>
+            <input type="text" id="tenantId" name="tenantId" placeholder="e.g. acme-corp" required />
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required />
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="btn-primary">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+          <p id="auth-switch-text">Don't have an account? <button id="switch-auth-mode" class="text-btn">Sign Up</button></p>
+        </div>
+        
+        <div class="divider"><span>OR</span></div>
+        <button id="google-login-btn" class="btn-secondary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25C22.56 11.47 22.49 10.73 22.36 10H12V14.26H17.92C17.66 15.63 16.88 16.81 15.69 17.61V20.34H19.26C21.36 18.42 22.56 15.6 22.56 12.25Z" fill="#4285F4"/>
+            <path d="M12 23C14.97 23 17.46 22.02 19.26 20.34L15.69 17.61C14.71 18.27 13.46 18.66 12 18.66C9.17 18.66 6.78 16.74 5.92 14.18H2.23V17.04C4.03 20.61 7.72 23 12 23Z" fill="#34A853"/>
+            <path d="M5.92 14.18C5.7 13.52 5.58 12.78 5.58 12C5.58 11.22 5.7 10.48 5.92 9.82V6.96H2.23C1.49 8.44 1.07 10.15 1.07 12C1.07 13.85 1.49 15.56 2.23 17.04L5.92 14.18Z" fill="#FBBC05"/>
+            <path d="M12 5.34C13.62 5.34 15.07 5.9 16.22 7.01L19.34 3.89C17.46 2.14 14.97 1.07 12 1.07C7.72 1.07 4.03 3.39 2.23 6.96L5.92 9.82C6.78 7.26 9.17 5.34 12 5.34Z" fill="#EA4335"/>
+          </svg>
+          Continue with Google
+        </button>
+      </main>
+
+      <!-- Dashboard Container -->
+      <main id="dashboard-view" class="view glass-panel hidden">
+        <div class="dashboard-header">
+          <div class="profile-pic" id="profile-initial">?</div>
+          <div>
+            <h2 id="user-email-display">User Email</h2>
+            <p id="user-tenant-display">Tenant ID</p>
+          </div>
+        </div>
+
+        <div class="dashboard-content">
+          <div class="info-card">
+            <h3>Authentication Success!</h3>
+            <p>You have successfully authenticated via JWT. The data above was fetched securely using your active bearer token.</p>
+          </div>
+          
+          <div class="token-debug">
+            <h4>Access Token (Debug)</h4>
+            <code id="access-token-display">...</code>
+          </div>
+        </div>
+
+        <button id="logout-btn" class="btn-primary danger">Sign Out</button>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
